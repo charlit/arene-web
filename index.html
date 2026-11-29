@@ -13,15 +13,15 @@
   #fill { height: 100%; width: 0; background: #ffd84a; }
   #heroes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; width: 100%; max-width: 760px; padding: 0 16px; box-sizing: border-box; }
   .hero { display: flex; flex-direction: column; align-items: center; font-size: 13px; }
-  .hero span { width: 90px; height: 116px; overflow: hidden; }   /* cadre ; réduit sur téléphone */
-  .hero i { display: block; width: 90px; height: 116px; background: url(heroes.png) no-repeat; image-rendering: pixelated;
+  .hero span { width: 96px; height: 116px; overflow: hidden; }   /* cadre ; réduit sur téléphone */
+  .hero i { display: block; width: 96px; height: 116px; background: url(heroes.png) no-repeat; image-rendering: pixelated;
             transform-origin: 0 0; animation: idle 0.9s steps(6) infinite; }
-  @keyframes idle { from { background-position-x: 0; } to { background-position-x: -540px; } }
+  @keyframes idle { from { background-position-x: 0; } to { background-position-x: -576px; } }
   #keys { font-size: 15px; line-height: 1.6; text-align: center; padding: 0 16px; width: 100%; max-width: 760px; box-sizing: border-box; }
   #keys .k { white-space: nowrap; }
   #keys b { display: inline-block; margin: 2px 1px; min-width: 1.4em; padding: 0 6px; border: 2px solid #33241a; border-radius: 6px;
             background: #fff4e0; color: #33241a; text-shadow: none; font-size: 13px; }
-  @media (max-width: 560px) { .hero span { width: 54px; height: 69px; } .hero i { transform: scale(0.6); }
+  @media (max-width: 560px) { .hero span { width: 57px; height: 69px; } .hero i { transform: scale(0.6); }
     .hero { font-size: 11px; } #load { font-size: 19px; } #keys { font-size: 13px; } }
   #keys .touch { display: none; }
   #turn { display: none; position: fixed; inset: 0; z-index: 10; background: #47aba9; color: #fff4e0; font: bold 22px system-ui, sans-serif;
@@ -57,7 +57,7 @@
 <script src="Build/461796625f84eb691d7e1f5265bac690.loader.js"></script>
 <script>
   createUnityInstance(document.querySelector("#c"), {
-    dataUrl: "Build/59e36d6e468cec9f329ee144465d6b16.data", frameworkUrl: "Build/ec3f2be1adf4734b457f0bf2d2b59b28.framework.js", codeUrl: "Build/a43a97ae29634234a494d51e0193c229.wasm",
+    dataUrl: "Build/8412082b03520a8481d745184ceaac8b.data", frameworkUrl: "Build/ec3f2be1adf4734b457f0bf2d2b59b28.framework.js", codeUrl: "Build/a43a97ae29634234a494d51e0193c229.wasm",
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),   // écrans de téléphone très fins : 2 suffit, le jeu reste fluide
     companyName: "charlit", productName: "Arene", productVersion: "0.1",
   }, p => document.querySelector("#fill").style.width = (p * 100) + "%")
