@@ -54,15 +54,22 @@
   </div>
 </div>
 <div id="turn"><div class="phone">📱</div>Tourne ton téléphone<br>pour jouer en paysage</div>
-<script src="Build/74ebcf8f141f309f0ba58485617ec071.loader.js"></script>
+<script src="Build/a3c009376049d3512db639310500cd41.loader.js"></script>
 <script>
   createUnityInstance(document.querySelector("#c"), {
-    dataUrl: "Build/1568e78371da6a3c56f049d9ab788881.data", frameworkUrl: "Build/daab7a296b682b1298dd0df30759e158.framework.js", codeUrl: "Build/03aeb2f38bc3917bd92f47ac7b61ac14.wasm",
+    dataUrl: "Build/ce593a1feb5b2d5980938f8cc719ba99.data", frameworkUrl: "Build/daab7a296b682b1298dd0df30759e158.framework.js", codeUrl: "Build/7feaf2ce1460feae9b591c0dd69c3843.wasm",
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),   // écrans de téléphone très fins : 2 suffit, le jeu reste fluide
     companyName: "charlit", productName: "Arene", productVersion: "0.1",
   }, p => document.querySelector("#fill").style.width = (p * 100) + "%")
   .then(() => document.querySelector("#load").remove())
   .catch(e => document.querySelector("#load").textContent = e);
+  if (!/^fr/i.test(navigator.language || "")) {   // page de chargement en anglais hors navigateurs français (le jeu choisit sa langue lui-même)
+    const n = ["Warrior", "Archer", "Lancer", "Monk", "Berserker", "King", "Mage"]; document.querySelectorAll(".hero").forEach((h, i) => h.lastChild.textContent = n[i]);
+    document.querySelector("#keys .desk").innerHTML = 'Move: <span class="k"><b>W</b> <b>A</b> <b>S</b> <b>D</b></span> or the arrows, or drag with the mouse<br>Your hero attacks on its own · <b>E</b> casts the power when it is charged';
+    document.querySelector("#keys .touch").textContent = "Touch anywhere and drag to move · your hero attacks on its own · the round button casts the power when it is charged";
+    document.querySelector("#turn").innerHTML = '<div class="phone">📱</div>Turn your phone<br>to play in landscape';
+    document.documentElement.lang = "en";
+  }
   // téléphone Android : au premier toucher, plein écran et paysage (sans effet sur iPhone, qui ne le permet pas)
   if (matchMedia("(pointer: coarse)").matches) document.addEventListener("touchend", function fs() {
     document.removeEventListener("touchend", fs);
